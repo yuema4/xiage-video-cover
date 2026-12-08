@@ -2,11 +2,56 @@
 
 [简体中文](README.md) · [Skill instructions](SKILL.md)
 
-Turn a video script and portrait references into bold, topic-driven thumbnails in three aspect ratios.
+Turn a video script and portrait references into bold, topic-driven thumbnails in four aspect ratios.
 
 This is a **Codex workflow skill** developed through real cover-design sessions at Xiage Studio. The assistant extracts the main hook, writes the headline, designs the composition, and calls an image-generation tool. The creator supplies the content, portrait references, and feedback. It is not a standalone application, an image model, or a video editor.
 
 ![Skill launch cover](examples/skill-launch-16x9.png)
+
+## Update — 2026-12-09
+
+Now includes **12 selectable styles and 4 output ratios**, four style contact sheets, and an earlier comparison. Prioritize **3:4 and 4:3**, then produce **9:16 and 16:9**. Updated rules cover localized edits, returning to a specific saved version, portrait poses, and whitespace.
+
+## 12 cover styles
+
+| ID | Style |
+| --- | --- |
+| 01 | Grok Bot |
+| 02 | Tech cockpit |
+| 03 | Fresh scrapbook |
+| 04 | Celestial fantasy |
+| 05 | Minimal editorial |
+| 06 | Candy-color collage |
+| 07 | Wide-angle portrait + UI stickers |
+| 08 | Retro prop theater |
+| 09 | Neon headline + 3D character |
+| 10 | Surreal multi-self collage |
+| 11 | Bold color-block typography |
+| 12 | Cinematic storytelling |
+
+See the [style reference](references/cover-styles.md) for palettes, typography, composition, topic fit, and ratio adaptations (instructions in Chinese). Select a style by number or name. Sub-layouts, colorways, and scene variants do not increase the count.
+
+## Style previews
+
+Generated concepts using the same topic and creator identity for comparison. Interface graphics are illustrative. Each sheet is 1086×1448 and contains four portrait cover concepts; it does not represent four output ratios.
+
+01–04: Grok Bot, tech cockpit, scrapbook, celestial fantasy
+
+![01–04: Grok Bot, tech cockpit, scrapbook, celestial fantasy](examples/styles/styles-01.png)
+
+05–08: editorial, candy collage, wide-angle portrait, retro props
+
+![05–08: editorial, candy collage, wide-angle portrait, retro props](examples/styles/styles-02.png)
+
+09–10: neon + 3D character, multi-self collage and two sub-layouts
+
+![09–10: neon + 3D character, multi-self collage and two sub-layouts](examples/styles/styles-03.png)
+
+11–12: bold color blocks (blue/orange and purple/yellow), cinematic scenes (night/daylight)
+
+![11–12: bold color blocks (blue/orange and purple/yellow), cinematic scenes (night/daylight)](examples/styles/styles-04.png)
+
+[Earlier four-style comparison](examples/styles/initial-comparison.png) is preserved as design exploration. Its labels predate the current style IDs.
 
 ## Features
 
@@ -14,14 +59,15 @@ This is a **Codex workflow skill** developed through real cover-design sessions 
 - Create a short headline and supporting subtitle.
 - Use portrait references to preserve the creator’s facial features, hairstyle, and natural appearance.
 - Develop a visual theme for each topic instead of forcing every cover into one template.
-- Produce a master cover, refine it through feedback, then recompose each landscape version.
+- Produce a master cover, refine it through feedback, then recompose each additional aspect ratio.
 - Review text, likeness, overlap, thumbnail readability, and actual image dimensions.
 
 | Aspect ratio (width:height) | Layout | Suggested dimensions |
 | --- | --- | --- |
 | 3:4 | Portrait master | 1080×1440 |
-| 16:9 | Widescreen landscape | 1600×900 |
 | 4:3 | Compact landscape | 1440×1080 |
+| 9:16 | Full-screen portrait | 1080×1920 |
+| 16:9 | Widescreen landscape | 1600×900 |
 
 These dimensions are suggestions, not guaranteed generation sizes. Other exact-ratio dimensions are acceptable; verify the delivered files.
 
@@ -32,12 +78,12 @@ Use a Codex environment that supports local skills and provides the `imagegen` s
 Download the repository and ask Codex:
 
 ```text
-Install this repository's SKILL.md as my personal xiage-video-cover skill.
+Install this repository's SKILL.md and references/ together as my personal xiage-video-cover skill.
 If a skill with that name already exists, compare it before updating
 and preserve my customizations.
 ```
 
-Alternatively, place `SKILL.md` inside a `xiage-video-cover/` folder in the personal skills directory used by your Codex environment. The author's environment uses `~/.codex/skills/xiage-video-cover/SKILL.md`; follow your own environment's configuration. Check that the skill is available after installation, opening a new task if needed.
+Alternatively, place `SKILL.md` and `references/` together inside a `xiage-video-cover/` folder in the personal skills directory used by your Codex environment. The author's environment uses `~/.codex/skills/xiage-video-cover/SKILL.md`; follow your own environment's configuration. Check that the skill is available after installation, opening a new task if needed.
 
 ## Quick start
 
@@ -53,7 +99,8 @@ Cover text language: English
 Special requests: [optional]
 
 Choose the headline and visual direction. Create a 3:4 master first.
-Once I approve it, adapt it to 16:9 and 4:3 landscape versions.
+Once I approve it, adapt it in order to 4:3, 9:16, and 16:9.
+Style: choose by number/name, or select one based on the script.
 ```
 
 The skill instructions are written in Chinese. The default signature is “夏哥研究室” (Xiage Studio); explicitly specify your own brand, language, colors, or layout to override it.
@@ -64,7 +111,7 @@ The skill instructions are written in Chinese. The default signature is “夏�
 2. **Find the hook:** focus on the main outcome or audience value; the opening anecdote does not have to become the cover theme.
 3. **Design the master:** generate a 3:4 composition with clear text hierarchy and a topic-specific visual treatment.
 4. **Refine:** give concrete feedback such as “make the portrait larger” or “simplify the background.”
-5. **Adapt:** after the master is approved, recompose both landscape versions. Requesting the complete set directly allows continuous production.
+5. **Adapt:** after the master is approved, recompose 4:3, 9:16, and 16:9 in that order. Requesting the complete set directly allows continuous production.
 6. **Deliver:** review the images and provide final files, actual dimensions, and saved generation prompts.
 
 The skill stores a workflow, not persistent access to old photos. Attach references again in a new conversation or provide accessible file locations.
@@ -95,6 +142,7 @@ xiage-video-cover/
 ├── SKILL.md       # Executable workflow instructions, in Chinese
 ├── README.md      # Chinese project guide
 ├── README.en.md   # English project guide
+├── references/   # Style rules / 风格规则
 └── examples/      # Cover examples approved for public display
 ```
 
